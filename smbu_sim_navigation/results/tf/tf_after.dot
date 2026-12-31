@@ -1,0 +1,17 @@
+digraph TF {
+  rankdir=LR;
+  node [shape=box, fontname="Helvetica", fontsize=10];
+  "base_footprint" -> "chassis" [style=solid, color=gray40];
+  "chassis" -> "front_mid360" [style=solid, color=gray40];
+  "chassis" -> "front_rplidar_a2" [style=solid, color=gray40];
+  "chassis" -> "gimbal_yaw_odom" [style=dashed bold, color=blue];
+  "gimbal_pitch_odom" -> "gimbal_yaw" [style=dashed bold, color=blue];
+  "gimbal_yaw" -> "gimbal_yaw_fake" [style=dashed bold, color=blue];
+  "gimbal_yaw_odom" -> "gimbal_pitch_odom" [style=solid, color=gray40];
+  "map" -> "odom" [style=dashed bold, color=blue];
+  "odom" -> "base_footprint" [style=dashed bold, color=blue];
+  subgraph cluster_legend {
+    label="solid gray = tf_static (static), dashed blue = tf (dynamic)";
+    color=white;
+  }
+}

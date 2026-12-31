@@ -1,0 +1,162 @@
+{
+  "captured_duration_sec": 6.0,
+  "edge_count": 26,
+  "edges": [
+    {
+      "parent": "armor_support_frame_0",
+      "child": "armor_0",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "armor_support_frame_1",
+      "child": "armor_1",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "armor_support_frame_2",
+      "child": "armor_2",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "armor_support_frame_3",
+      "child": "armor_3",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "base_footprint",
+      "child": "chassis",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "armor_support_frame_0",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "armor_support_frame_1",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "armor_support_frame_2",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "armor_support_frame_3",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "front_left_wheel",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "chassis",
+      "child": "front_mid360",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "front_right_wheel",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "chassis",
+      "child": "front_rplidar_a2",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "gimbal_yaw_odom",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "chassis",
+      "child": "light_indicator",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "chassis",
+      "child": "rear_left_wheel",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "chassis",
+      "child": "rear_right_wheel",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "front_industrial_camera",
+      "child": "front_industrial_camera_optical_frame",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "gimbal_pitch",
+      "child": "front_industrial_camera",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "gimbal_pitch",
+      "child": "speed_monitor",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "gimbal_pitch_odom",
+      "child": "gimbal_yaw",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "gimbal_yaw",
+      "child": "gimbal_pitch",
+      "static": false,
+      "count": 48
+    },
+    {
+      "parent": "gimbal_yaw",
+      "child": "gimbal_yaw_fake",
+      "static": false,
+      "count": 281
+    },
+    {
+      "parent": "gimbal_yaw_odom",
+      "child": "gimbal_pitch_odom",
+      "static": true,
+      "count": 1
+    },
+    {
+      "parent": "map",
+      "child": "odom",
+      "static": false,
+      "count": 113
+    },
+    {
+      "parent": "odom",
+      "child": "base_footprint",
+      "static": false,
+      "count": 13
+    }
+  ]
+}

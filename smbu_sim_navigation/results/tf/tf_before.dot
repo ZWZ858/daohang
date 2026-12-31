@@ -1,0 +1,34 @@
+digraph TF {
+  rankdir=LR;
+  node [shape=box, fontname="Helvetica", fontsize=10];
+  "armor_support_frame_0" -> "armor_0" [style=solid, color=gray40];
+  "armor_support_frame_1" -> "armor_1" [style=solid, color=gray40];
+  "armor_support_frame_2" -> "armor_2" [style=solid, color=gray40];
+  "armor_support_frame_3" -> "armor_3" [style=solid, color=gray40];
+  "base_footprint" -> "chassis" [style=solid, color=gray40];
+  "chassis" -> "armor_support_frame_0" [style=solid, color=gray40];
+  "chassis" -> "armor_support_frame_1" [style=solid, color=gray40];
+  "chassis" -> "armor_support_frame_2" [style=solid, color=gray40];
+  "chassis" -> "armor_support_frame_3" [style=solid, color=gray40];
+  "chassis" -> "front_left_wheel" [style=dashed bold, color=blue];
+  "chassis" -> "front_mid360" [style=solid, color=gray40];
+  "chassis" -> "front_right_wheel" [style=dashed bold, color=blue];
+  "chassis" -> "front_rplidar_a2" [style=solid, color=gray40];
+  "chassis" -> "gimbal_yaw_odom" [style=dashed bold, color=blue];
+  "chassis" -> "light_indicator" [style=solid, color=gray40];
+  "chassis" -> "rear_left_wheel" [style=dashed bold, color=blue];
+  "chassis" -> "rear_right_wheel" [style=dashed bold, color=blue];
+  "front_industrial_camera" -> "front_industrial_camera_optical_frame" [style=solid, color=gray40];
+  "gimbal_pitch" -> "front_industrial_camera" [style=solid, color=gray40];
+  "gimbal_pitch" -> "speed_monitor" [style=solid, color=gray40];
+  "gimbal_pitch_odom" -> "gimbal_yaw" [style=dashed bold, color=blue];
+  "gimbal_yaw" -> "gimbal_pitch" [style=dashed bold, color=blue];
+  "gimbal_yaw" -> "gimbal_yaw_fake" [style=dashed bold, color=blue];
+  "gimbal_yaw_odom" -> "gimbal_pitch_odom" [style=solid, color=gray40];
+  "map" -> "odom" [style=dashed bold, color=blue];
+  "odom" -> "base_footprint" [style=dashed bold, color=blue];
+  subgraph cluster_legend {
+    label="solid gray = tf_static (static), dashed blue = tf (dynamic)";
+    color=white;
+  }
+}

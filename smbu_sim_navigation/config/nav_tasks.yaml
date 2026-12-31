@@ -1,0 +1,89 @@
+# Shared configuration for the three SMBU simulation navigation tasks.
+# All three tasks read this single file; values here are the ones quoted in README.md.
+
+simulation:
+  # Gazebo world / arena loaded by: ros2 launch rmu_gazebo_simulator bringup_sim.launch.py
+  world: rmuc_2025
+  # Robot spawn pose written in rmu_gazebo_simulator/config/gz_world.yaml (world frame, metres / radians)
+  spawn_world_pose: {x: 4.3, y: 3.35, z: 1.2, yaw: 0.0}
+  # Occupancy grid used by Nav2 map_server (pb2025_nav_bringup/map/simulation/rmuc_2025.yaml)
+  map:
+    yaml: pb2025_nav_bringup/map/simulation/rmuc_2025.yaml
+    image: rmuc_2025.pgm
+    resolution: 0.05
+    origin: [-3.58, -9.44, 0.0]
+  # Prior point cloud used by small_gicp_relocalization
+  prior_pcd: pb2025_nav_bringup/pcd/simulation/rmuc_2025.pcd
+  # Initial pose of the robot expressed in the goal frame (map), measured from TF right after a fresh
+  # simulation start (before any goal is sent). Every run also records its own initial_pose.
+  initial_pose: {frame: map, x: 0.003, y: -0.011, yaw: 0.0}
+
+navigation:
+  namespace: /red_standard_robot1
+  # Frame that Nav2's costmaps / controller use as robot_base_frame (see nav2_params.yaml)
+  robot_base_frame: gimbal_yaw_fake
+  # Frames are all expressed in map (the same frame Nav2 uses for goals)
+  goal_frame: map
+  # TF topics are namespaced in this stack
+  tf_topic: /red_standard_robot1/tf
+  tf_static_topic: /red_standard_robot1/tf_static
+  actions:
+    navigate_to_pose: /red_standard_robot1/navigate_to_pose
+    follow_waypoints: /red_standard_robot1/follow_waypoints
+  # Arrival tolerance shared by every task. xy matches nav2_params.yaml general_goal_checker.
+  # yaw is stricter than Nav2's yaw_goal_tolerance (6.28, i.e. disabled): the upstream controller
+  # runs with enable_rotation: false, so the robot keeps its heading and yaw is checked by the task.
+  xy_tolerance: 0.15        # metres
+  yaw_tolerance: 0.20       # radians (~11.5 deg)
+  # Per-goal timeout, measured on the ROS simulation clock
+  goal_timeout: 60.0        # seconds
+  # How long to wait after an action ends for the base to come to a full stop before sampling the pose
+  settle_timeout: 8.0       # seconds
+  # 20 mm: when the base is static, point_lio / map->odom TF still drifts/jitters by ~1 cm,
+  # so the earlier 5 mm threshold never settled and always hit settle_timeout.
+  settle_linear_eps: 0.02   # metres between samples
+  settle_yaw_eps: 0.01      # radians between samples
+  settle_window: 0.6        # seconds of continuous stillness
+
+task1:
+  # Open area in rmuc_2025: >0.9 m from any occupied cell, in direct line of sight from the start pose
+  goal: {frame: map, x: 1.5, y: 0.3, yaw: 0.0}
+
+task2:
+  # Reduced TF profile: edges ("parent->child") that are no longer published by the simulation
+  # when the stack is launched with tf_profile:=reduced (see README.md).
+  # 17 edges = 4 armor mounts + 4 armor plates + gimbal_pitch subtree (gimbal_pitch, speed_monitor,
+  # front_industrial_camera, front_industrial_camera_optical_frame) + light_indicator + 4 wheels.
+  drop_edges:
+    - chassis->armor_support_frame_0
+    - chassis->armor_support_frame_1
+    - chassis->armor_support_frame_2
+    - chassis->armor_support_frame_3
+    - armor_support_frame_0->armor_0
+    - armor_support_frame_1->armor_1
+    - armor_support_frame_2->armor_2
+    - armor_support_frame_3->armor_3
+    - gimbal_yaw->gimbal_pitch
+    - gimbal_pitch->speed_monitor
+    - gimbal_pitch->front_industrial_camera
+    - front_industrial_camera->front_industrial_camera_optical_frame
+    - chassis->light_indicator
+    - chassis->front_left_wheel
+    - chassis->front_right_wheel
+    - chassis->rear_left_wheel
+    - chassis->rear_right_wheel
+
+task3:
+  # Waypoints in map frame, executed by the upstream waypoint_follower (follow_waypoints action).
+  # 4 points, all in free space (clearance >= 0.5 m from the static map, checked on rmuc_2025.pgm).
+  # First point is 0.51 m from the start pose; the route heads east, then south, then west
+  # (direction changes twice: ~90 deg turn at (1.5, 0.3) and ~90 deg turn at (1.8, -0.6)).
+  # Robustness note: Nav2 checks each waypoint only for position (0.15 m) and the upstream
+  # controller clamps approach speed with min_approach_linear_velocity; the overlay script
+  # lowers that clamp from 0.5 to 0.05 m/s (see README, "relative changes to upstream") so the
+  # base does not coast past a waypoint after the goal checker latches.
+  waypoints:
+    - {frame: map, x: 0.5, y: 0.1, yaw: 0.0}
+    - {frame: map, x: 1.5, y: 0.3, yaw: 0.0}
+    - {frame: map, x: 1.8, y: -0.6, yaw: 0.0}
+    - {frame: map, x: 0.6, y: -0.5, yaw: 0.0}

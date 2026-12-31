@@ -1,0 +1,51 @@
+{
+  "task": "task1_single_goal",
+  "goal": {
+    "frame": "map",
+    "x": 1.5,
+    "y": 0.3,
+    "yaw": 0.0
+  },
+  "initial_pose": {
+    "x": 0.003303558232399094,
+    "y": -0.011006805586232859,
+    "yaw": 0.000615942583627964
+  },
+  "pose_at_action_end": {
+    "x": 1.337686525158159,
+    "y": 0.2529165713255063,
+    "yaw": 0.0015482719174158706
+  },
+  "action_end_position_error_m": 0.16900447736962212,
+  "stop_pose": {
+    "x": 1.5663792223001167,
+    "y": 0.39777169668669227,
+    "yaw": 0.0008672148580624734
+  },
+  "stop_pose_frame": "map",
+  "stop_pose_source_frame": "gimbal_yaw_fake",
+  "settle_detected": true,
+  "settle_timed_out": false,
+  "settle_elapsed_sim_sec": 1.452,
+  "position_error_m": 0.11817574127613022,
+  "yaw_error_rad": 0.0008672148580624734,
+  "yaw_error_deg": 0.04968775129801646,
+  "tolerance": {
+    "xy_tolerance_m": 0.15,
+    "yaw_tolerance_rad": 0.2,
+    "goal_timeout_s": 60.0
+  },
+  "within_tolerance": true,
+  "action_status": "SUCCEEDED",
+  "action_status_code": 4,
+  "timeout_triggered": false,
+  "cancel_requested": false,
+  "elapsed_sim_sec": 1.469,
+  "elapsed_wall_sec": 3.8129329681396484,
+  "outcome": "success",
+  "failure_reason": null,
+  "action_result": {
+    "error_code": -1
+  },
+  "generated_at_sim": 10.002
+}

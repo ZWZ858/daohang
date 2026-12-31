@@ -1,0 +1,132 @@
+{
+  "task": "task3_waypoints",
+  "action": "/red_standard_robot1/follow_waypoints",
+  "initial_pose": {
+    "x": 0.0030251628075371934,
+    "y": -0.01097406926451352,
+    "yaw": 0.0006115213114361251
+  },
+  "waypoints": [
+    {
+      "index": 0,
+      "frame": "map",
+      "goal": {
+        "x": 0.5,
+        "y": 0.1,
+        "yaw": 0.0
+      },
+      "started": true,
+      "status": "reached",
+      "pose": {
+        "x": 0.5958340834029516,
+        "y": 0.07498663941688552,
+        "yaw": 0.0003741257246173423
+      },
+      "position_error_m": 0.099044635136613,
+      "yaw_error_rad": 0.0003741257246173423,
+      "yaw_error_deg": 0.0214358250278474,
+      "within_tolerance": true,
+      "elapsed_sim_sec": 1.568999999999999
+    },
+    {
+      "index": 1,
+      "frame": "map",
+      "goal": {
+        "x": 1.5,
+        "y": 0.3,
+        "yaw": 0.0
+      },
+      "started": true,
+      "status": "reached",
+      "pose": {
+        "x": 1.5312264663292803,
+        "y": 0.39559247345297166,
+        "yaw": 0.0009842776524068243
+      },
+      "position_error_m": 0.10056347836203146,
+      "yaw_error_rad": 0.0009842776524068243,
+      "yaw_error_deg": 0.05639495535195569,
+      "within_tolerance": true,
+      "elapsed_sim_sec": 1.4289999999999985
+    },
+    {
+      "index": 2,
+      "frame": "map",
+      "goal": {
+        "x": 1.8,
+        "y": -0.6,
+        "yaw": 0.0
+      },
+      "started": true,
+      "status": "reached",
+      "pose": {
+        "x": 1.842862927464326,
+        "y": -0.6026866365012699,
+        "yaw": -0.00315375001053464
+      },
+      "position_error_m": 0.04294704374578097,
+      "yaw_error_rad": 0.00315375001053464,
+      "yaw_error_deg": 0.18069656524297378,
+      "within_tolerance": true,
+      "elapsed_sim_sec": 1.6129999999999995
+    },
+    {
+      "index": 3,
+      "frame": "map",
+      "goal": {
+        "x": 0.6,
+        "y": -0.5,
+        "yaw": 0.0
+      },
+      "started": true,
+      "status": "reached",
+      "pose": {
+        "x": 0.003247062400935266,
+        "y": -0.2810633956329263,
+        "yaw": 0.0015006403126292616
+      },
+      "position_error_m": 0.6356471546895319,
+      "yaw_error_rad": 0.0015006403126292616,
+      "yaw_error_deg": 0.0859803564808491,
+      "within_tolerance": false,
+      "elapsed_sim_sec": 1.5660000000000025
+    }
+  ],
+  "overall": {
+    "total_waypoints": 4,
+    "reached_count": 4,
+    "within_tolerance_count": 3,
+    "missed_waypoints": [],
+    "timeout_triggered": false,
+    "cancel_requested": false,
+    "action_status": "SUCCEEDED",
+    "action_status_code": 4,
+    "elapsed_sim_sec": 6.177,
+    "elapsed_wall_sec": 15.232738256454468,
+    "pose_at_action_end": {
+      "x": 0.10185158263972748,
+      "y": -0.38469156292236073,
+      "yaw": 1.1157854534027518e-05
+    },
+    "stop_pose": {
+      "x": 0.003247062400935266,
+      "y": -0.2810633956329263,
+      "yaw": 0.0015006403126292616
+    },
+    "settle_detected": true,
+    "settle_timed_out": false,
+    "settle_elapsed_sim_sec": 1.0350000000000001,
+    "tolerance": {
+      "xy_tolerance_m": 0.15,
+      "yaw_tolerance_rad": 0.2,
+      "goal_timeout_s": 60.0
+    },
+    "within_tolerance": false,
+    "outcome": "failed",
+    "failure_reason": "waypoint_outside_tolerance"
+  },
+  "outcome": "failed",
+  "failure_reason": "waypoint_outside_tolerance",
+  "overall_complete": false,
+  "generated_at_sim": 23.251
+}
